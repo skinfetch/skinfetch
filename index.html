@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKINFETCH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎮</div>
+                <h1>SKINFETCH</h1>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-tab="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Профиль</span>
+                </button>
+                <button class="nav-btn" data-tab="cases">
+                    <span class="nav-icon">🎁</span>
+                    <span class="nav-text">Кейсы</span>
+                </button>
+                <button class="nav-btn" data-tab="upgrade">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">Апгрейд</span>
+                </button>
+                <button class="nav-btn" data-tab="contracts">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">Контракты</span>
+                </button>
+                <!-- Добавляем кнопку в навигацию -->
+                <button class="nav-btn" data-tab="achievements">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-text">Достижения</span>
+                </button>
+                <button class="nav-btn" data-tab="withdrawal">
+                <span class="nav-icon">💸</span>
+                <span class="nav-text">Вывод</span>
+            </button>
+            </nav>
+
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-name" id="sidebarPlayerName">Игрок</div>
+            </div>
+        </aside>
+
+        <!-- Добавляем контент вкладки -->
+        
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Профиль -->
+            <div id="profile" class="tab-content active">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>👤 Профиль игрока</h2>
+                        <input type="text" id="playerName" placeholder="Введите ваше имя" class="name-input">
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Доступно</div>
+                                <div class="stat-value" id="balance">0</div>
+                                <div class="stat-currency">$</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">💳</div>
+                            <div class="stat-info">
+                                <div class="stat-label">На вывод</div>
+                                <div class="stat-value" id="withdrawalBalance">0</div>
+                                <div class="stat-currency">$</div>
+                            </div>
+                            <button id="withdrawFundsBtn" class="action-btn secondary" disabled>Вывести</button>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Потрачено</div>
+                                <div class="stat-value" id="totalSpent">0</div>
+                                <div class="stat-currency">$</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">💎</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Общая сумма</div>
+                                <div class="stat-value" id="totalMoney">0</div>
+                                <div class="stat-currency">$</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="earn-section">
+                        <div class="earn-card">
+                            <button id="earnBtn" class="earn-btn">
+                                <span class="earn-icon">+</span>
+                                <span class="earn-amount">1$</span>
+                            </button>
+                            <p class="earn-label">Быстрый заработок</p>
+                        </div>
+
+                        <div class="slider-card">
+                            <div class="circular-slider-container">
+                                <div class="circular-slider">
+                                    <div class="circular-slider-handle"></div>
+                                    <div class="circular-slider-text">Крути</div>
+                                    <div class="circular-slider-progress">0/1</div>
+                                </div>
+                            </div>
+                            <p class="slider-label">5$ за полный оборот</p>
+                        </div>
+                    </div>
+
+                    <div class="inventory-section">
+                        <div class="section-header">
+                            <h3>🎒 Инвентарь</h3>
+                            <div class="inventory-stats">
+                                <span class="items-count" id="inventoryCount">0</span> предметов
+                            </div>
+                        </div>
+                        <p class="section-hint">Наведите на скин для действий</p>
+                        <div id="inventoryList" class="inventory-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кейсы -->
+            <div id="cases" class="tab-content">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>🎁 Кейсы</h2>
+                        <p class="card-subtitle">Откройте кейсы и получите редкие скины!</p>
+                    </div>
+
+                    <div class="cases-grid">
+                        <div class="case-card" data-case="basic">
+                            <div class="case-glow"></div>
+                            <div class="case-header">
+                                <div class="case-image basic-case">
+                                    <div class="case-rarity">ОБЫЧНЫЙ</div>
+                                </div>
+                                <div class="case-info">
+                                    <h3>Базовый Кейс</h3>
+                                    <p>Дешевые скины, редко дорогие</p>
+                                    <div class="case-price">100$</div>
+                                </div>
+                            </div>
+                            <button class="case-open-btn" data-price="100">
+                                <span class="btn-icon">🎯</span>
+                                Открыть за 100$
+                            </button>
+                        </div>
+
+                        <div class="case-card" data-case="premium">
+                            <div class="case-glow"></div>
+                            <div class="case-header">
+                                <div class="case-image premium-case">
+                                    <div class="case-rarity">ПРЕМИУМ</div>
+                                </div>
+                                <div class="case-info">
+                                    <h3>Премиум Кейс</h3>
+                                    <p>Скины средней стоимости</p>
+                                    <div class="case-price">500$</div>
+                                </div>
+                            </div>
+                            <button class="case-open-btn" data-price="500">
+                                <span class="btn-icon">🎯</span>
+                                Открыть за 500$
+                            </button>
+                        </div>
+
+                        <div class="case-card" data-case="elite">
+                            <div class="case-glow"></div>
+                            <div class="case-header">
+                                <div class="case-image elite-case">
+                                    <div class="case-rarity">ЭЛИТНЫЙ</div>
+                                </div>
+                                <div class="case-info">
+                                    <h3>Элитный Кейс</h3>
+                                    <p>Дорогие и редкие скины</p>
+                                    <div class="case-price">4500$</div>
+                                </div>
+                            </div>
+                            <button class="case-open-btn" data-price="4500">
+                                <span class="btn-icon">🎯</span>
+                                Открыть за 4500$
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Апгрейд -->
+            <div id="upgrade" class="tab-content">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>⚡ Апгрейд скинов</h2>
+                        <p class="card-subtitle">Улучшите свои скины с помощью системы апгрейда</p>
+                    </div>
+
+                    <div class="upgrade-layout">
+                        <div class="upgrade-panel">
+                            <div class="panel-header">
+                                <h3>Ваши скины</h3>
+                                <div class="selection-counter">
+                                    <span id="upgradeSelectionCounter">0</span>/3
+                                </div>
+                            </div>
+                            <p class="panel-hint">Выберите до 3 скинов для апгрейда</p>
+                            <div id="upgradeInventory" class="inventory-grid compact"></div>
+                        </div>
+
+                        <div class="upgrade-center">
+                            <div class="wheel-section">
+                                <div class="wheel-container">
+                                    <div class="wheel">
+                                        <div class="wheel-inner"></div>
+                                        <div class="wheel-pointer"></div>
+                                    </div>
+                                </div>
+                                <div class="wheel-info">
+                                    <div class="wheel-percentage" id="currentChance">75%</div>
+                                    <div class="chance-label">Шанс успеха</div>
+                                </div>
+                                
+                                <div class="chance-selector">
+                                    <button class="chance-btn active" data-chance="75">75% (x1.2)</button>
+                                    <button class="chance-btn" data-chance="50">50% (x1.5)</button>
+                                    <button class="chance-btn" data-chance="35">35% (x2)</button>
+                                    <button class="chance-btn" data-chance="20">20% (x2.5)</button>
+                                    <button class="chance-btn" data-chance="15">15% (x3)</button>
+                                    <button class="chance-btn" data-chance="10">10% (x4)</button>
+                                    <button class="chance-btn" data-chance="5">5% (x6)</button>
+                                    <button class="chance-btn" data-chance="1">1% (x10)</button>
+                                </div>
+
+                                <button id="spinBtn" class="spin-btn" disabled>
+                                    <span class="spin-icon">🎰</span>
+                                    Крутить
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="upgrade-panel">
+                            <div class="panel-header">
+                                <h3>Возможные скины</h3>
+                            </div>
+                            <p class="panel-hint" id="possibleSkinsInfo">Выберите скины для апгрейда</p>
+                            <div id="possibleSkins" class="inventory-grid compact"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контракты -->
+            <div id="contracts" class="tab-content">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>📄 Контракты</h2>
+                        <p class="card-subtitle">Обменивайте скины на новые через контрактную систему</p>
+                    </div>
+
+                    <div class="contracts-layout">
+                        <div class="contracts-panel">
+                            <div class="panel-header">
+                                <h3>Ваши скины</h3>
+                                <div class="selection-counter">
+                                    <span id="contractsSelectionCounter">0</span>/10
+                                </div>
+                            </div>
+                            <p class="panel-hint">Выберите 3-10 скинов для контракта</p>
+                            <div id="contractsInventory" class="inventory-grid compact"></div>
+                        </div>
+
+                        <div class="contracts-center">
+                            <div class="contract-info">
+                                <div class="contract-stats">
+                                    <div class="contract-stat">
+                                        <div class="stat-label">Общая стоимость</div>
+                                        <div class="stat-value" id="contractTotal">0</div>
+                                        <div class="stat-currency">$</div>
+                                    </div>
+                                    <div class="contract-stat">
+                                        <div class="stat-label">Минимальная</div>
+                                        <div class="stat-value" id="minContractValue">0</div>
+                                        <div class="stat-currency">$</div>
+                                    </div>
+                                    <div class="contract-stat">
+                                        <div class="stat-label">Максимальная</div>
+                                        <div class="stat-value" id="maxContractValue">0</div>
+                                        <div class="stat-currency">$</div>
+                                    </div>
+                                </div>
+
+                                <button id="signContract" class="sign-btn" disabled>
+                                    <span class="sign-icon">✍️</span>
+                                    ПОДПИСАТЬ КОНТРАКТ
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="contracts-panel">
+                            <div class="panel-header">
+                                <h3>Результат</h3>
+                            </div>
+                            <div id="contractResult" class="contract-result">
+                                <div class="empty-result">
+                                    <div class="result-icon">📝</div>
+                                    <p>Выберите скины и подпишите контракт</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content">
+                <div id="achievements" class="tab-content">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2>🏆 Достижения</h2>
+                            <p class="card-subtitle">Зарабатывайте награды за ваши успехи!</p>
+                        </div>
+                                
+                        <div class="achievements-stats">
+                            <div class="achievement-stat">
+                                <div class="stat-value" id="completedAchievements">0</div>
+                                <div class="stat-label">Выполнено</div>
+                            </div>
+                            <div class="achievement-stat">
+                                <div class="stat-value" id="totalRewards">0$</div>
+                                <div class="stat-label">Всего наград</div>
+                            </div>
+                            <div class="achievement-stat">
+                                <div class="stat-value" id="availableRewards">0$</div>
+                                <div class="stat-label">Доступно к получению</div>
+                            </div>
+                        </div>
+
+                        <div class="achievements-grid" id="achievementsList">
+                            <!-- Достижения будут здесь -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="withdrawal" class="tab-content">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>💸 История вывода</h2>
+                        <p class="card-subtitle">Все скины, которые вы когда-либо выводили</p>
+                    </div>
+
+                    <div class="withdrawal-stats">
+                        <div class="withdrawal-stat">
+                            <div class="stat-value" id="totalWithdrawn">0$</div>
+                            <div class="stat-label">Всего выведено</div>
+                        </div>
+                        <div class="withdrawal-stat">
+                            <div class="stat-value" id="uniqueSkins">0</div>
+                            <div class="stat-label">Уникальных скинов</div>
+                        </div>
+                        <div class="withdrawal-stat">
+                            <div class="stat-value" id="totalWithdrawals">0</div>
+                            <div class="stat-label">Всего выводов</div>
+                        </div>
+                    </div>
+
+                    <div class="skin-categories" id="skinCategories">
+                        <!-- Категории будут здесь -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="case-modal" class="modal">
+        <div class="modal-content case-modal-content">
+            <div class="case-result">
+                <!-- Заполняется через JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
